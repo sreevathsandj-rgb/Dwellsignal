@@ -1,0 +1,47 @@
+DWELLSIGNAL 2.2 — FINAL QUICK START
+
+1. Install Node.js 22 LTS (or Node.js 20.19+).
+2. Extract the ZIP.
+3. Open PowerShell in the inner dwellsignal folder (the one containing package.json).
+4. Run: npm.cmd install
+5. Run: npm.cmd run test
+6. Run: npm.cmd run build
+7. Run: npm.cmd run dev
+8. Open the local URL printed by Vite (normally http://localhost:5173).
+
+WHAT IS INCLUDED
+- Interactive Property Atlas; the overview opens directly into the portfolio.
+- Aster Grove: U-shaped low-rise courtyard residential cluster.
+- Meridian Heights: mixed-use podium with twin residential towers and skybridge.
+- Lakeview Residences: stepped residential form with recessed upper floors and planted terraces.
+- Interactive 3D apartment selection, status badges, evidence layers and simulated water risers.
+- Documentary due-diligence, Property Evidence Graph, evidence timeline, operations and maintenance workflows.
+- DwellSignal Copilot (local knowledge mode by default; optional generative AI with a server-side OPENAI_API_KEY on Vercel).
+- Portfolio review-priority queue and printable Decision Brief.
+- 18 fictional demo PDFs with visible non-official / not-legally-valid notices.
+
+EVALUATOR FLOW
+1. Start at the Overview and compare the three building forms in the Property Atlas.
+2. Open Aster Grove to see the reference evidence case.
+3. Open Meridian Heights -> Due Diligence to investigate the survey mismatch and missing link deed.
+4. Open Lakeview -> Virtual Building -> Operational layer. Select B-204, B-304 or B-404.
+5. Open Operational Intelligence, create/inspect the maintenance work order, reset the simulated anomaly, and resolve the work order.
+6. Open the Decision Brief and print/save it as PDF.
+7. Ask the Copilot to compare building forms, water readings or the property needing attention.
+
+WATER FLOW (SYNTHETIC BUILDING-INLET TELEMETRY)
+- Aster Grove: 2.2 L/min baseline; 2.1 L/min sample; 3% meter imbalance.
+- Meridian Heights: 2.4 L/min baseline; 2.6 L/min sample; 8 after-hours minutes; 5% imbalance.
+- Lakeview: 2.0 L/min baseline; 3.7 L/min alert; 60 after-hours minutes; 22% imbalance; 2,448 L/day estimated excess while active.
+These are building-inlet values, not apartment-level consumption or live utility data.
+
+DEPLOYMENT
+See DEPLOYMENT.md for GitHub + Vercel instructions. Vercel's SPA rewrite supports direct links to nested pages. Configure OPENAI_API_KEY only as a Vercel server-side environment variable to enable open-ended generative AI. Never commit API keys.
+
+IMPORTANT LIMITATIONS
+- All people, property details, addresses, records, documents, inspections, residents and readings are synthetic.
+- The 3D models are procedural conceptual massing studies, not approved plans, BIM or survey-accurate geometry.
+- Legal findings are preliminary consistency checks, not legal advice, title clearance or government verification.
+- Fault and portfolio scores are explainable heuristics, not probabilities or safety ratings.
+- Demo changes persist in browser localStorage and do not sync across evaluators or devices.
+- No live IoT connection, shared production database, payment integration or government-record integration is configured.
