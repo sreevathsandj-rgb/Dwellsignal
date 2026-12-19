@@ -44,7 +44,7 @@ export default function RentalPage() {
   useEffect(() => { localStorage.setItem(historyKey, JSON.stringify(history)) }, [historyKey, history])
 
   useEffect(() => {
-    if (property && !selectedId) setSelectedId(property.apartments[0]?.id ?? '')
+    if (property && !property.apartments.some((apartment) => apartment.id === selectedId)) setSelectedId(property.apartments[0]?.id ?? '')
   }, [property, selectedId])
 
   if (!property) return <Navigate to="/404" replace />
