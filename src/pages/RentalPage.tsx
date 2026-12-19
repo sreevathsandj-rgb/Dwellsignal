@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { BadgeIndianRupee, CalendarDays, CheckCircle2, ClipboardList, Clock3, CreditCard, ReceiptText, Send, ShieldCheck, Wrench } from 'lucide-react'
 import { useDemoStore } from '../store/DemoStore'
@@ -49,7 +49,7 @@ export default function RentalPage() {
 
   if (!property) return <Navigate to="/404" replace />
 
-  const rows = property.apartments.slice(0, 12).map((apartment, index) => ({
+  const rows = property.apartments.map((apartment, index) => ({
     ...apartment,
     status: payments[apartment.id] ?? statusFor(index),
   }))
@@ -144,7 +144,7 @@ export default function RentalPage() {
         <div><span>Open maintenance requests</span><strong>{propertyOrders.filter((order) => order.status !== 'Resolved').length}</strong></div>
       </div>
       <section className="panel">
-        <div className="panel-heading"><div><h2>Rental & payment register</h2><p>Owner view · first 12 fictional apartment accounts · due on the 5th of each month.</p></div><StatusBadge status="Demo ledger"/></div>
+        <div className="panel-heading"><div><h2>Rental & payment register</h2><p>Owner view · fictional apartment accounts · due on the 5th of each month.</p></div><StatusBadge status="Demo ledger"/></div>
         <div className="table-wrap"><table className="data-table"><thead><tr><th>Apartment</th><th>Tenant</th><th>Monthly rent</th><th>Due date</th><th>Payment status</th><th>Owner action</th></tr></thead><tbody>
           {rows.map((apartment) => <tr key={apartment.id}><td><strong>{apartment.unit}</strong></td><td>{apartment.tenant}</td><td>{money(apartment.rent)}</td><td>5th of month</td><td><StatusBadge status={apartment.status}/></td><td><button className="table-action" onClick={() => { setPayments((old) => ({ ...old, [apartment.id]: apartment.status === 'Paid' ? 'Due' : 'Paid' })); setNotice(`${apartment.unit} payment status updated in the demo ledger.`) }}>{apartment.status === 'Paid' ? 'Mark unpaid' : 'Mark received'}</button></td></tr>)}
         </tbody></table></div>
