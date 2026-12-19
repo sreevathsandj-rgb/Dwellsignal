@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ArrowUpRight, Bot, BrainCircuit, ChevronDown, Send, Sparkles, X } from 'lucide-react'
 import { useDemoStore } from '../store/DemoStore'
@@ -18,10 +18,10 @@ function localKnowledgeAnswer(question: string, properties: Property[], workOrde
   }).join('\n')
 
   if (/what can you do|help me|capabilit|how to use/.test(q)) {
-    return 'I can explain DwellSignal, compare the three demo properties, summarise document findings, explain the water-flow scenario, inspect apartment references, describe work-order states and guide you to the right module. With the generative-AI connection enabled, I can also answer broader questions in natural language. Try “Compare water flow across all buildings” or “What is wrong with Meridian Heights?”'
+    return 'I can explain DwellSignal, compare the three demo properties, summarise document findings, explain the water-flow scenario, inspect apartment references, describe work-order states and guide you to the right module. Try “Compare water flow across all buildings” or “What is wrong with Meridian Heights?”'
   }
   if (/where.*ai|how.*ai|ai used|artificial intelligence|machine learning|ml model/.test(q)) {
-    return 'DwellSignal currently combines two kinds of intelligence.\n\n**Generative AI:** the DwellSignal Copilot can use an OpenAI model through a private Vercel server function when `OPENAI_API_KEY` is configured. It answers natural-language questions using the seeded project context.\n\n**Explainable deterministic engines:** PDF.js extracts selectable PDF text; the consistency engine compares matching fields; the Evidence Drift Engine flags changed observations at the same location; and the water-fault engine calculates a weighted score from flow, persistence, correlated complaints and meter imbalance. These are rule-based, not trained ML models. The virtual twin and telemetry are simulated.\n\nThis distinction is intentional: the project does not claim that every component is AI or that the demo proves real-world model accuracy.'
+    return 'DwellSignal currently combines two kinds of intelligence.\n\n**Local Copilot:** the assistant uses curated rules and the current seeded property data; it does not call an external AI model.\n\n**Explainable deterministic engines:** PDF.js extracts selectable PDF text; the consistency engine compares matching fields; the Evidence Drift Engine flags changed observations at the same location; and the water-fault engine calculates a weighted score from flow, persistence, correlated complaints and meter imbalance. These are rule-based, not trained ML models. The virtual twin and telemetry are simulated.\n\nThis distinction is intentional: the project does not claim that every component is AI or that the demo proves real-world model accuracy.'
   }
   if (/water|flow|leak|pipeline|litre|liter|l\/min|consumption/.test(q) && /compare|all|each|every|building|property|flow/.test(q)) {
     return `Here are the seeded building-inlet readings (synthetic demonstration telemetry):\n${allWater}\n\nLakeview is the anomaly case. Its active sample is 3.7 L/min against a 2.0 L/min baseline, with 60 minutes of after-hours flow and a 22% meter imbalance. The projected excess is approximately 2,448 L/day. These are building-inlet values, not individual apartment consumption.`
@@ -87,30 +87,20 @@ function localKnowledgeAnswer(question: string, properties: Property[], workOrde
   if (/work order|repair|maintenance/.test(q)) {
     return `There are ${workOrders.length} work orders in this browser's demo state. ${workOrders.map((o) => `${o.id} (${o.location}) — ${o.status}`).join('; ')}. The Lakeview workflow is designed to move from active anomaly to maintenance required, then resolved after the simulated meter is reset and the work order is closed.`
   }
-  return 'I’m currently in **DwellSignal knowledge mode**. I can answer questions about the three seeded properties, evidence findings, document checks, the virtual building, water telemetry, anomaly scoring and maintenance workflows. For open-ended questions outside this project, connect an OpenAI API key to the Vercel deployment to enable the generative-AI assistant. No key is stored in the browser.'
+  return 'I’m currently in **DwellSignal knowledge mode**. I can answer questions about the three seeded properties, evidence findings, document checks, the virtual building, water telemetry, anomaly scoring and maintenance workflows. I can only answer within the DwellSignal knowledge base and implemented question patterns. I do not use an external AI service.'
 }
 
 export default function AssistantWidget() {
-  const { properties, events, workOrders, operationalAnomalies } = useDemoStore()
+  const { properties, workOrders, operationalAnomalies } = useDemoStore()
   const location = useLocation()
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<ChatMessage[]>([{ role: 'assistant', content: 'Hi, I’m DwellSignal Copilot. Ask me about a property, a finding, a building condition or how the platform works.' }])
   const [draft, setDraft] = useState('')
   const [sending, setSending] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
-  const context = useMemo(() => {
-    const pageTitle = location.pathname === '/' ? 'Overview' : location.pathname
-    return {
-      currentPage: pageTitle,
-      properties: properties.map((p) => ({ id: p.id, name: p.name, slug: p.slug, locality: p.locality, summary: p.summary, floors: p.floors, units: p.units, scenario: p.scenario, type: p.type, structure: p.structure, typology: p.typology, formDescription: p.formDescription, survey: p.survey, waterTelemetry: p.waterTelemetry, documents: p.documents.map((d) => ({ title: d.title, reference: d.reference, status: d.status, description: d.description })), findings: p.findings.map((f) => ({ title: f.title, status: f.status, severity: f.severity, description: f.description, action: f.action })) })),
-      events: events.slice(0, 15),
-      workOrders,
-      operationalAnomalies,
-      note: 'All content is synthetic demonstration data. Do not present it as official property or government data.',
-    }
-  }, [location.pathname, properties, events, workOrders, operationalAnomalies])
 
-  useEffect(() => { scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' }) }, [messages, sending, open])
+
+  useEffect(() => { scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' }) }, [messages, open])
 
   function sendMessage(text = draft) {
     const question = text.trim()
@@ -143,7 +133,7 @@ export default function AssistantWidget() {
       {messages.length < 3 && <div className="copilot-suggestions">{suggestions.map((item) => <button key={item} onClick={() => sendMessage(item)}>{item}<ArrowUpRight size={12}/></button>)}</div>}
       <form className="copilot-composer" onSubmit={(e) => { e.preventDefault(); void sendMessage() }}>
         <textarea value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void sendMessage() } }} placeholder="Ask anything about DwellSignal…" rows={1} maxLength={1200} aria-label="Ask DwellSignal Copilot"/>
-        <button type="submit" disabled={!draft.trim() || sending} aria-label="Send message"><Send size={17}/></button>
+        <button type="submit" disabled={!draft.trim()} aria-label="Send message"><Send size={17}/></button>
       </form>
       <div className="copilot-footnote">Runs locally in your browser · No API key · No payment · Uses fictional demo data</div>
     </aside>}
