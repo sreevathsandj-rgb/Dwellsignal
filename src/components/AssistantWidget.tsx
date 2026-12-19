@@ -87,7 +87,7 @@ function localKnowledgeAnswer(question: string, properties: Property[], workOrde
   if (/work order|repair|maintenance/.test(q)) {
     return `There are ${workOrders.length} work orders in this browser's demo state. ${workOrders.map((o) => `${o.id} (${o.location}) — ${o.status}`).join('; ')}. The Lakeview workflow is designed to move from active anomaly to maintenance required, then resolved after the simulated meter is reset and the work order is closed.`
   }
-  return 'I’m currently in **DwellSignal knowledge mode**. I can answer questions about the three seeded properties, evidence findings, document checks, the virtual building, water telemetry, anomaly scoring and maintenance workflows. I can only answer within the DwellSignal knowledge base and implemented question patterns.'
+  return 'I can help explore the three seeded properties, evidence findings, document checks, the virtual building, water telemetry, anomaly scoring and maintenance workflows. Try asking about a property or a specific finding.'
 }
 
 export default function AssistantWidget() {
