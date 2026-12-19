@@ -135,7 +135,7 @@ export default function AssistantWidget() {
         <textarea value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void sendMessage() } }} placeholder="Ask anything about DwellSignal…" rows={1} maxLength={1200} aria-label="Ask DwellSignal Copilot"/>
         <button type="submit" disabled={!draft.trim()} aria-label="Send message"><Send size={17}/></button>
       </form>
-      <div className="copilot-footnote">Runs locally in your browser · No API key · No payment · Uses fictional demo data</div>
+      <div className="copilot-footnote">Property knowledge assistant · Uses fictional demo data</div>
     </aside>}
   </>
 }
