@@ -84,7 +84,7 @@ This requires Python 3 and `reportlab` (`python -m pip install reportlab`). Ever
 - `/properties/:slug/building` — interactive 3D building explorer.
 - `/properties/:slug/operations` — sensor scenario and rule-based fault scoring.
 - `/properties/:slug/maintenance` — work-order lifecycle.
-- `/properties/:slug/rentals` — demonstration rent register.
+- `/properties/:slug/rentals` — owner rental register, tenant portal, simulated payment history and maintenance request workflow.
 - `/methodology` — explanation of the three truths, PEG and evidence drift.
 - `/decision-brief` — transparent portfolio review queue and printable report.
 - `/demo-guide` — self-guided evaluator journey.
@@ -114,7 +114,7 @@ The persistent DwellSignal Copilot runs in the browser using the seeded property
 
 ## Data and persistence
 
-The three properties and their base documents/findings are statically seeded from `src/data/demoData.ts`. Timeline events, work orders and the simulated operational anomaly toggle are stored in browser `localStorage` under `dwellsignal-demo-v1`. Rental status changes are stored separately per property. The footer's **Reset demo data** action resets timeline events, work orders and the operational anomaly toggle; rental status is stored separately. Clear the browser's site data to reset rental status as well.
+The three properties and their base documents/findings are statically seeded from `src/data/demoData.ts`. Timeline events, work orders and the simulated operational anomaly toggle are stored in browser `localStorage` under `dwellsignal-demo-v1`. Rental status and simulated payment history are stored separately per property. Tenant maintenance requests are added to the same local work-order and event store, so they appear in the owner queue in the same browser. The footer's **Reset demo data** action resets timeline events, work orders and the operational anomaly toggle; rental and payment records are stored separately. Clear the browser's site data to reset all local demo records.
 
 The prototype does not include a hosted multi-user database. Changes made in one browser do not synchronise to another device. Each evaluator sees the original seeded dataset in their own browser.
 
@@ -158,7 +158,7 @@ See [`DEPLOYMENT.md`](./DEPLOYMENT.md) for the complete Windows PowerShell, GitH
 - Finding statuses are preliminary document-consistency indicators, not a title opinion or legal clearance.
 - The fault engine is an explainable rule-based demonstration, not a trained or statistically validated machine-learning model.
 - Water/sensor readings and the virtual buildings are simulated. The 3D building is procedural and is not a surveyed, as-built BIM/digital twin.
-- There is no actual Qualcomm chipset integration, live IoT gateway, government database integration, payment gateway, technician dispatch or cross-device synchronisation.
+- There is no actual Qualcomm chipset integration, live IoT gateway, government database integration, payment gateway, authenticated owner/tenant accounts, technician dispatch or cross-device synchronisation. Owner and tenant are role-switchable demonstration views over fictional records, not secured user sessions. Payment actions record simulated entries only and do not transfer funds.
 - Obtain advice from qualified property advocates, surveyors, engineers and relevant authorities for real property decisions.
 
 ## Suggested evaluator path

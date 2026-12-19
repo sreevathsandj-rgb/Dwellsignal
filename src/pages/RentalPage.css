@@ -1,0 +1,32 @@
+.smart-management{--sm-ink:#294456;--sm-muted:#81919c;--sm-line:#e5ecef}
+.sm-role-switch{display:flex;gap:7px;padding:5px;background:#edf2f4;border:1px solid #e1e9ec;border-radius:11px;width:max-content;max-width:100%}
+.sm-role-switch button{display:flex;align-items:center;gap:8px;border:0;border-radius:8px;padding:10px 14px;background:transparent;color:#718592;font-size:10px;font-weight:800;cursor:pointer}
+.sm-role-switch button.active{background:#fff;color:#197e78;box-shadow:0 2px 8px rgba(30,56,73,.08)}
+.sm-notice{display:flex;align-items:center;gap:9px;padding:12px 14px;border:1px solid #cfe8dd;border-radius:10px;background:#f1faf5;color:#287a65;font-size:10px;line-height:1.5}
+.sm-finance-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sm-finance-strip>div{display:flex;flex-direction:column;gap:6px;padding:15px 17px;border:1px solid var(--sm-line);border-radius:11px;background:#fff}
+.sm-finance-strip span{font-size:9px;color:var(--sm-muted)}.sm-finance-strip strong{font-family:Manrope,sans-serif;font-size:19px;color:var(--sm-ink)}
+.sm-tenant-banner{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 27px;border-radius:14px;background:linear-gradient(112deg,#162f43,#20535b 72%,#277c70);color:#fff}
+.sm-tenant-banner h2{font-family:Manrope,sans-serif;font-size:22px;letter-spacing:-.6px;margin:7px 0}.sm-tenant-banner p{font-size:10px;line-height:1.6;color:#c3d7d8;margin:0}
+.sm-tenant-icon{width:66px;height:66px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:17px;background:rgba(255,255,255,.08)}
+.sm-building-glyph{font-family:Manrope,sans-serif;font-size:23px;font-weight:900;color:#9fe4d0;letter-spacing:-2px}
+.sm-tenant-select{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.sm-tenant-select .select-label{min-width:220px;max-width:340px;flex:1}
+.sm-account-meta{display:flex;gap:17px;flex-wrap:wrap}.sm-account-meta span{display:flex;flex-direction:column;gap:4px;color:#8797a0;font-size:8px}.sm-account-meta strong{font-size:10px;color:#385265}
+.sm-tenant-grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:13px;align-items:stretch}
+.sm-rent-card{background:linear-gradient(145deg,#fff,#f6faf9)}
+.sm-panel-kicker{display:flex;align-items:center;gap:7px;color:#218a79;font-size:8px;font-weight:900;letter-spacing:1px}
+.sm-rent-label{display:block;margin-top:23px;color:#8798a2;font-size:9px}.sm-rent-amount{display:block;margin-top:4px;font-family:Manrope,sans-serif;font-size:31px;letter-spacing:-1px;color:#29495b}
+.sm-rent-due{display:flex;align-items:center;gap:7px;margin-top:10px;color:#738994;font-size:9px}
+.sm-rent-status{display:flex;align-items:center;justify-content:space-between;padding:14px 0;margin-top:15px;border-top:1px solid #e6eeed;color:#7d8f98;font-size:9px}
+.sm-pay-button{width:100%;justify-content:center;margin-top:5px}.sm-pay-button:disabled{opacity:.7;cursor:default}
+.sm-microcopy{font-size:8px;line-height:1.55;color:#96a2a8;margin:10px 0 0}
+.sm-history-list{display:flex;flex-direction:column}.sm-history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #edf1f2}.sm-history-item:last-child{border-bottom:0}
+.sm-history-item>div{display:flex;flex-direction:column;gap:5px}.sm-history-item strong{font-size:9px;color:#3c5666}.sm-history-item span{font-size:8px;color:#8b9aa3}.sm-history-item>b{font-size:11px;color:#2f746a}
+.sm-request-form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(140px,.6fr);gap:12px}
+.sm-request-form label{display:flex;flex-direction:column;gap:6px;color:#718692;font-size:9px;font-weight:700}
+.sm-request-form input,.sm-request-form select,.sm-request-form textarea{width:100%;border:1px solid #dfe8eb;border-radius:8px;padding:10px 11px;background:#fff;color:#344e5e;font:inherit;font-weight:500;outline:none}
+.sm-request-form input:focus,.sm-request-form select:focus,.sm-request-form textarea:focus{border-color:#74b9a8;box-shadow:0 0 0 3px rgba(46,151,126,.1)}
+.sm-request-form textarea{resize:vertical;line-height:1.5}.sm-description-field{grid-column:1/-1}.sm-request-form>.button{justify-self:start}
+@media(max-width:760px){.sm-tenant-grid{grid-template-columns:1fr}.sm-finance-strip{grid-template-columns:1fr}.sm-request-form{grid-template-columns:1fr}.sm-description-field{grid-column:auto}}
+@media(max-width:520px){.sm-role-switch{width:100%}.sm-role-switch button{flex:1;justify-content:center;padding:10px 8px;font-size:9px}.sm-tenant-banner{padding:19px}.sm-tenant-banner h2{font-size:18px}.sm-account-meta{gap:10px}.sm-tenant-select{align-items:stretch}.sm-tenant-select .select-label{max-width:none}}
