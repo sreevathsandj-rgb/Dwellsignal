@@ -8,7 +8,7 @@ DwellSignal is a self-guided property-intelligence prototype connecting three in
 2. **Physical Truth** — inspection observations attached to apartments or building components.
 3. **Operational Truth** — simulated utility telemetry, tenant reports and maintenance events.
 
-These layers connect through a Property Evidence Graph (PEG). The Evidence Drift concept records how later evidence can affect earlier findings without silently overwriting history. A procedural 3D building model provides a spatial interface to apartment-level evidence. The overview features an interactive Property Atlas, three distinct procedural building typologies, a transparent portfolio review-priority queue and a printable decision brief. A persistent DwellSignal Copilot answers property questions in local knowledge mode or uses a generative AI model when securely configured.
+These layers connect through a Property Evidence Graph (PEG). The Evidence Drift concept records how later evidence can affect earlier findings without silently overwriting history. A procedural 3D building model provides a spatial interface to apartment-level evidence. The overview features an interactive Property Atlas, three distinct procedural building typologies, a transparent portfolio review-priority queue and a printable decision brief. A persistent DwellSignal Copilot answers property questions using a local, rule-based knowledge assistant. It requires no API key, external AI service or payment.
 
 ## Demo properties
 
@@ -26,7 +26,7 @@ Search the exact names in the global search bar. Other supported examples includ
 
 - Node.js 20.19+ or 22.12+ (a current compatible Node.js LTS release is recommended).
 - npm.
-- An OpenAI API key is optional. Without it, the Copilot uses a local property-knowledge assistant; with it, the deployed Copilot can answer open-ended questions using a generative model.
+- No API key, AI provider account or paid service is required. The Copilot runs its local property-knowledge logic in the browser.
 - Python 3 only if you want to regenerate the sample PDFs; the generated PDFs are already included in `public/demo-properties/`.
 
 ## Run locally
@@ -106,15 +106,11 @@ This requires Python 3 and `reportlab` (`python -m pip install reportlab`). Ever
 - **Operational fault scoring:** a transparent weighted rule score uses flow deviation, after-hours duration, correlated apartment reports and meter imbalance. It is an evidence score, not a probability.
 - **Property Evidence Graph:** a structured relationship model connects sources, findings and observations.
 
-The prototype does not currently train or run a custom machine-learning model for legal-document verification, building-safety prediction or leak diagnosis. The Copilot is the generative-AI component; the other engines are deliberately explainable and deterministic.
+The prototype does not train or run a custom machine-learning model for legal-document verification, building-safety prediction or leak diagnosis. The Copilot and the other analysis engines are deliberately explainable and deterministic.
 
-## Configure generative AI (optional)
+## Copilot (free local mode)
 
-For an open-ended Copilot on the deployed site, create an API key in your OpenAI developer account, then open the Vercel project **Settings → Environment Variables** and add `OPENAI_API_KEY` for Production (and Preview if required). Optionally add `OPENAI_MODEL`; otherwise the function uses `gpt-6.3-astra`. Redeploy after changing environment variables. Never paste the key into React code, a committed `.env` file, screenshots or GitHub. The `/api/chat` Vercel Function sends prompts to the OpenAI Responses API and keeps the secret server-side.
-
-For local function testing, use the Vercel CLI (`vercel dev`) with `OPENAI_API_KEY` in an uncommitted `.env.local`. `npm run dev` alone runs Vite and uses the local knowledge fallback because Vite does not execute the Vercel `/api` function.
-
-The public chatbot endpoint can incur API usage charges. Apply usage limits/budget controls to the API project and monitor usage, especially for a public competition URL. In generative mode, user prompts and the synthetic property context are sent to the OpenAI API; do not enter sensitive personal or financial information. The Copilot is an informational assistant, not a legal or engineering professional.
+The persistent DwellSignal Copilot runs in the browser using the seeded property knowledge base and the current demo state. It requires no OpenAI account, API key, server function or payment. It can explain the three demo properties, documentary findings, apartment references, simulated water telemetry, anomaly scoring, portfolio prioritisation and maintenance workflow. Its answers are limited to the rules and facts implemented in the local knowledge assistant; it is not a general-purpose large language model.
 
 ## Data and persistence
 
@@ -127,8 +123,8 @@ The prototype does not include a hosted multi-user database. Changes made in one
 - The workspace navigation is now permanently visible on desktop. On tablet and mobile widths it becomes a persistent icon rail; there is no hamburger toggle, drawer close button or navigation scrim. Hover over an icon to read its tooltip.
 - The virtual buildings now use three structurally distinct procedural typologies: Aster Grove is a U-shaped courtyard cluster; Meridian Heights is a twin-tower podium with an upper skybridge; Lakeview is a stepped residential block with planted terraces and recessed upper floors.
 - The overview now features an interactive Property Atlas, three structurally distinct building typologies, an explainable portfolio review-priority queue and a printable decision brief. The Overview opens directly into the interactive Property Atlas.
-- A persistent DwellSignal Copilot appears on every page. It answers from seeded property knowledge without an API key; configure `OPENAI_API_KEY` in Vercel for generative, open-ended answers.
-- The methodology page explicitly separates the generative-AI copilot from PDF.js extraction and the deterministic document, evidence-drift and water-fault engines.
+- A persistent DwellSignal Copilot appears on every page and answers from the local seeded property knowledge base. No API key or payment is needed.
+- The methodology page explains the local Copilot alongside PDF.js extraction and the deterministic document, evidence-drift and water-fault engines.
 - Every apartment now has an operational status badge: green check (normal demo state), blue activity (sensor monitoring), amber wrench (unit-linked maintenance), red alert (active anomaly), or grey minus (no sensor data). Grey means unknown, not normal. Hover over an apartment to see its status explanation; click it to open the apartment record.
 - All three buildings now display synthetic main-inlet water telemetry in the virtual-building and Operational Intelligence modules. Each has its own baseline/current flow, after-hours duration and meter-imbalance sample. Moving droplets show the water path in Operational Truth mode; Lakeview's active shared-stack anomaly changes the riser and droplets to red and highlights B-204, B-304 and B-404.
   - Aster Grove: 2.2 L/min baseline, 2.1 L/min sample, 3% meter imbalance.
