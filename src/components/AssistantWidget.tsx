@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { ArrowUpRight, Bot, BrainCircuit, ChevronDown, LoaderCircle, Send, Sparkles, X } from 'lucide-react'
+import { ArrowUpRight, Bot, BrainCircuit, ChevronDown, Send, Sparkles, X } from 'lucide-react'
 import { useDemoStore } from '../store/DemoStore'
 import type { Property } from '../data/types'
 import { analyseFault } from '../engine/faultEngine'
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string }
-type AssistantMode = 'checking' | 'ai' | 'knowledge'
 
 function localKnowledgeAnswer(question: string, properties: Property[], workOrders: ReturnType<typeof useDemoStore>['workOrders'], anomalies: Record<string, boolean>): string {
   const q = question.toLowerCase()
@@ -95,7 +94,6 @@ export default function AssistantWidget() {
   const { properties, events, workOrders, operationalAnomalies } = useDemoStore()
   const location = useLocation()
   const [open, setOpen] = useState(false)
-  const [mode, setMode] = useState<AssistantMode>('checking')
   const [messages, setMessages] = useState<ChatMessage[]>([{ role: 'assistant', content: 'Hi, I’m DwellSignal Copilot. Ask me about a property, a finding, a building condition or how the platform works.' }])
   const [draft, setDraft] = useState('')
   const [sending, setSending] = useState(false)
@@ -112,57 +110,26 @@ export default function AssistantWidget() {
     }
   }, [location.pathname, properties, events, workOrders, operationalAnomalies])
 
-  useEffect(() => {
-    let alive = true
-    fetch('/api/chat', { method: 'GET' }).then((r) => r.json()).then((data) => {
-      if (alive && data?.mode === 'ai') setMode('ai')
-      else if (alive) setMode('knowledge')
-    }).catch(() => { if (alive) setMode('knowledge') })
-    return () => { alive = false }
-  }, [])
   useEffect(() => { scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' }) }, [messages, sending, open])
 
-  async function sendMessage(text = draft) {
+  function sendMessage(text = draft) {
     const question = text.trim()
     if (!question || sending) return
-    const nextMessages: ChatMessage[] = [...messages, { role: 'user', content: question }]
-    setMessages(nextMessages)
+    const answer = localKnowledgeAnswer(question, properties, workOrders, operationalAnomalies)
+    setMessages((old) => [...old, { role: 'user', content: question }, { role: 'assistant', content: answer }])
     setDraft('')
-    setSending(true)
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: question, history: nextMessages.slice(-9), context }),
-      })
-      const data = await response.json().catch(() => ({}))
-      if (response.ok && typeof data.answer === 'string' && data.answer.trim()) {
-        setMessages((old) => [...old, { role: 'assistant', content: data.answer }])
-        if (data.mode === 'ai') setMode('ai')
-        return
-      }
-      if (response.status !== 404 && response.status !== 503 && data?.error && mode === 'ai') {
-        setMessages((old) => [...old, { role: 'assistant', content: `The AI service returned an error: ${data.error}. I’ll answer from the local demo knowledge instead.\n\n${localKnowledgeAnswer(question, properties, workOrders, operationalAnomalies)}` }])
-        return
-      }
-    } catch {
-      // The Vite dev server does not host Vercel Functions; local knowledge remains available.
-    } finally {
-      setSending(false)
-    }
-    setMode((old) => old === 'ai' ? 'knowledge' : old)
-    setMessages((old) => [...old, { role: 'assistant', content: localKnowledgeAnswer(question, properties, workOrders, operationalAnomalies) }])
   }
 
   const suggestions = ['Compare all three building forms', 'Which property needs attention first?', 'Compare water flow across all buildings']
 
   return <>
     <button className={`copilot-launcher ${open ? 'is-open' : ''}`} onClick={() => setOpen((v) => !v)} aria-label={open ? 'Close DwellSignal Copilot' : 'Open DwellSignal Copilot'} title="Ask DwellSignal Copilot">
-      {open ? <X size={21}/> : <><span className="copilot-launcher-spark"><Sparkles size={12}/></span><Bot size={21}/><span className="copilot-launcher-label">Ask AI</span></>}
+      {open ? <X size={21}/> : <><span className="copilot-launcher-spark"><Sparkles size={12}/></span><Bot size={21}/><span className="copilot-launcher-label">Ask Copilot</span></>}
     </button>
-    {open && <aside className="copilot-panel" aria-label="DwellSignal AI assistant">
+    {open && <aside className="copilot-panel" aria-label="DwellSignal property knowledge assistant">
       <div className="copilot-header">
         <div className="copilot-avatar"><BrainCircuit size={20}/></div>
-        <div className="copilot-heading"><strong>DwellSignal Copilot</strong><span><i className={`copilot-mode-dot ${mode}`}/>{mode === 'ai' ? 'Generative AI connected' : mode === 'checking' ? 'Connecting…' : 'Property knowledge mode'}</span></div>
+        <div className="copilot-heading"><strong>DwellSignal Copilot</strong><span><i className="copilot-mode-dot knowledge"/>Local property knowledge</span></div>
         <button className="copilot-close" onClick={() => setOpen(false)} aria-label="Close assistant"><ChevronDown size={19}/></button>
       </div>
       <div className="copilot-context"><Sparkles size={13}/><span>Context-aware assistant · {location.pathname === '/' ? 'Overview' : location.pathname.split('/').filter(Boolean).slice(-1)[0]?.replaceAll('-', ' ')}</span></div>
@@ -171,14 +138,14 @@ export default function AssistantWidget() {
           {message.role === 'assistant' && <span className="copilot-message-avatar"><Bot size={14}/></span>}
           <div className="copilot-bubble">{message.content.split('\n').map((line, i) => <p key={i}>{line.startsWith('• ') ? <><span className="copilot-bullet">•</span>{line.slice(2)}</> : line.split(/(\*\*[^*]+\*\*)/g).map((part, partIndex) => part.startsWith('**') && part.endsWith('**') ? <strong key={partIndex}>{part.slice(2, -2)}</strong> : part) || '\u00a0'}</p>)}</div>
         </div>)}
-        {sending && <div className="copilot-message assistant"><span className="copilot-message-avatar"><Bot size={14}/></span><div className="copilot-bubble copilot-typing"><LoaderCircle size={14}/> Thinking through the evidence…</div></div>}
+        
       </div>
       {messages.length < 3 && <div className="copilot-suggestions">{suggestions.map((item) => <button key={item} onClick={() => sendMessage(item)}>{item}<ArrowUpRight size={12}/></button>)}</div>}
       <form className="copilot-composer" onSubmit={(e) => { e.preventDefault(); void sendMessage() }}>
         <textarea value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void sendMessage() } }} placeholder="Ask anything about DwellSignal…" rows={1} maxLength={1200} aria-label="Ask DwellSignal Copilot"/>
         <button type="submit" disabled={!draft.trim() || sending} aria-label="Send message"><Send size={17}/></button>
       </form>
-      <div className="copilot-footnote">{mode === 'ai' ? 'Prompts and synthetic app context are sent to the AI provider. Avoid entering sensitive personal data.' : 'Local answers use seeded demo data. Add OPENAI_API_KEY on Vercel for open-ended AI.'}</div>
+      <div className="copilot-footnote">Runs locally in your browser · No API key · No payment · Uses fictional demo data</div>
     </aside>}
   </>
 }
